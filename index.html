@@ -1,43 +1,503 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AUREX Hub — Script Monitor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Cloaker & Ninja Encoder</title>
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#fff;--muted:#a7a7a7;--green:#52e3a4}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f7f7f7;background-color:var(--bg);background-image:linear-gradient(90deg,#ffffff0b 1px,transparent 1px),linear-gradient(#ffffff0b 1px,transparent 1px);background-size:34px 34px}
-.wrap{width:min(1040px,92%);margin:34px auto 60px}.top{display:flex;align-items:center;gap:15px;margin-bottom:25px}
-.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid white;background:#222}
-h1{font-size:clamp(25px,5vw,38px);margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
-.panel{border:1px solid #fff;border-radius:22px;background:#101010ed;padding:22px;box-shadow:0 12px 36px #0008}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
-.hero h2{font-size:20px;margin:0 0 5px}.hero p{color:var(--muted);margin:0;font-size:13px}
-.status{border:1px solid #3c8066;color:var(--green);border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
-.card{border:1px solid #454545;border-radius:18px;background:#171717;overflow:hidden}
-.cover{height:135px;background:linear-gradient(135deg,#292929,#090909);display:flex;align-items:center;justify-content:center}
-.cover img{width:86px;height:86px;object-fit:cover;border-radius:50%;border:2px solid white}
-.content{padding:16px}.content h3{margin:0 0 6px;font-size:17px}.content p{margin:0;color:#aaa;font-size:13px;line-height:1.55}
-.tag{display:inline-block;margin-top:12px;border:1px solid #555;border-radius:8px;padding:5px 9px;font-size:11px;color:#ddd}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-button,a.btn{appearance:none;border:1px solid #fff;background:#fff;color:#080808;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;cursor:pointer}
-button.secondary,a.secondary{background:transparent;color:#fff}
-button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.info{margin-top:18px;border:1px solid #444;border-radius:15px;padding:15px;background:#0b0b0b}
-.info strong{display:block;margin-bottom:5px}.info p{margin:0;color:#aaa;font-size:13px;line-height:1.6}
-.footer{text-align:center;color:#777;font-size:12px;margin-top:20px}
-#toast{min-height:20px;color:var(--green);font-size:12px;margin-top:10px}
-@media(max-width:520px){.wrap{margin-top:22px}.panel{padding:15px}.logo{width:54px;height:54px}}
+  :root {
+    --bg: #07080a;
+    --panel: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #e5e7eb;
+    --glass: blur(18px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background: radial-gradient(circle at top left, #1c1f26, #07080a 60%),
+                radial-gradient(circle at bottom right, #111827, #07080a 50%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 920px;
+    background: var(--panel);
+    backdrop-filter: var(--glass);
+    -webkit-backdrop-filter: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Header Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .tab-btn.active {
+    color: #000;
+    background: linear-gradient(135deg, #ffffff, #cbd5e1);
+    font-weight: 600;
+  }
+
+  /* Content Areas */
+  .view {
+    display: none;
+    padding: 24px;
+  }
+  .view.active {
+    display: block;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  p.desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 170px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    color: #e5e7eb;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+    transition: border 0.2s;
+  }
+
+  textarea:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #f9fafb, #9ca3af);
+    color: #050505;
+    border: none;
+    font-weight: 600;
+  }
+
+  .btn.primary:hover {
+    opacity: 0.92;
+  }
+
+  .stats {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .output-box {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+
+  .output-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Layer 2 Cloak / Stealth View */
+  .stealth-stage {
+    min-height: 360px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(0,0,0,0.85));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    /* ป้องกันการคลุมดำและคัดลอก */
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    position: relative;
+  }
+
+  .stealth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 16px;
+  }
+
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #27c93f;
+    box-shadow: 0 0 10px #27c93f;
+  }
+
+  /* พื้นที่เก็บสคริปต์ล่องหน */
+  #ninjaPayload {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    color: transparent;
+    font-size: 0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #f9fafb;
+    color: #000;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="top"><img class="logo" src="https://d36hbw14aib5lz.cloudfront.net/310519663912983484/V62PFR4nfH7ZfqFTzaQTet/products/3450008/image_af48dedd?Expires=1797753568&amp;Signature=Sk6Fy5CG6tvPyuXm2ELMHSF~-eoT73SWbaIpIGhPbrt7bhDJ9PxWF2r4Vok3n3-FywJ449zG8xMxmOi2WCF5BoZJtwFmTfopp1Gnhp5HRP1lE63Z~7JVRII14Lj3iizVNG4Ed3VFZpMb~vHZWsIEO0ji0g-exHAdZWYNsjS8hvfngEPNz-L72sM5ozStDVNmvuLXwnIxYMcBkoRz77j~Vp413ZzHek4LqJPVltFUxSPzFcrZGB13GTpaKjksvcbg8MQyxvJu2uvvXwFah2wF9h4DD45EeEjO2Oxi6V0OkYG1NGpq4L5wNdFeTmI9crFfXM9UIZSoY874soatqDDjZQ__&amp;Key-Pair-Id=K321XI5W1LNKUL" alt="AUREX Hub logo"><div><h1>AUREX Hub</h1><div class="sub">MAP DIRECTORY · SCRIPT MONITOR</div></div></header>
-<section class="panel"><div class="hero"><div><h2>ระบบตรวจสอบแผนที่</h2><p>รายการแมพและข้อมูลสคริปต์ที่ลงทะเบียนไว้</p></div><span class="status">● ระบบหน้าเว็บออนไลน์</span></div>
-<div class="grid"><article class="card"><div class="cover"><img src="https://d36hbw14aib5lz.cloudfront.net/310519663912983484/V62PFR4nfH7ZfqFTzaQTet/products/3450008/image_af48dedd?Expires=1797753568&amp;Signature=Sk6Fy5CG6tvPyuXm2ELMHSF~-eoT73SWbaIpIGhPbrt7bhDJ9PxWF2r4Vok3n3-FywJ449zG8xMxmOi2WCF5BoZJtwFmTfopp1Gnhp5HRP1lE63Z~7JVRII14Lj3iizVNG4Ed3VFZpMb~vHZWsIEO0ji0g-exHAdZWYNsjS8hvfngEPNz-L72sM5ozStDVNmvuLXwnIxYMcBkoRz77j~Vp413ZzHek4LqJPVltFUxSPzFcrZGB13GTpaKjksvcbg8MQyxvJu2uvvXwFah2wF9h4DD45EeEjO2Oxi6V0OkYG1NGpq4L5wNdFeTmI9crFfXM9UIZSoY874soatqDDjZQ__&amp;Key-Pair-Id=K321XI5W1LNKUL" alt="โลโก้ AUREX Hub"></div><div class="content"><h3>Ice Fishing Simulator</h3><p>Roblox Map · Place ID: 14350413280</p><span class="tag">MAP REGISTERED</span><div class="actions"><a class="btn" href="https://www.roblox.com/games/14350413280/Ice-Fishing-Simulator" target="_blank" rel="noopener">เปิดหน้าแมพ</a></div></div></article>
-<article class="card"><div class="cover"><img src="https://d36hbw14aib5lz.cloudfront.net/310519663912983484/V62PFR4nfH7ZfqFTzaQTet/products/3450008/image_af48dedd?Expires=1797753568&amp;Signature=Sk6Fy5CG6tvPyuXm2ELMHSF~-eoT73SWbaIpIGhPbrt7bhDJ9PxWF2r4Vok3n3-FywJ449zG8xMxmOi2WCF5BoZJtwFmTfopp1Gnhp5HRP1lE63Z~7JVRII14Lj3iizVNG4Ed3VFZpMb~vHZWsIEO0ji0g-exHAdZWYNsjS8hvfngEPNz-L72sM5ozStDVNmvuLXwnIxYMcBkoRz77j~Vp413ZzHek4LqJPVltFUxSPzFcrZGB13GTpaKjksvcbg8MQyxvJu2uvvXwFah2wF9h4DD45EeEjO2Oxi6V0OkYG1NGpq4L5wNdFeTmI9crFfXM9UIZSoY874soatqDDjZQ__&amp;Key-Pair-Id=K321XI5W1LNKUL" alt="AUREX Hub"></div><div class="content"><h3>AUREX Hub</h3><p>สคริปต์ช่วยเล่น · แสดงข้อมูลเท่านั้น</p><span class="tag">SCRIPT INFO</span><div class="actions"><button id="copyBtn" type="button">คัดลอก Script</button></div><div id="toast" role="status" aria-live="polite"></div></div></article></div>
-<div class="info"><strong>สถานะบอทตรวจสอบ</strong><p>หน้านี้เป็นหน้าแสดงข้อมูลตัวอย่าง ยังไม่ได้เชื่อมต่อบอทตรวจจับจริง และไม่สามารถอ่าน Script, ดูหน้าจอ, เปิดกล้อง หรือดึงข้อมูลจาก Roblox / Delta ได้จากเว็บเบราว์เซอร์</p></div><div class="info"><strong>เกี่ยวกับการรัน Script</strong><p>ปุ่มด้านบนใช้คัดลอกข้อความเท่านั้น เว็บไซต์นี้จะไม่รัน Lua หรือเรียกใช้ loadstring ให้โดยอัตโนมัติ เพื่อไม่ให้เว็บรันโค้ดภายนอกโดยไม่ตรวจสอบ</p></div></section><div class="footer">AUREX Hub · Dashboard Preview</div></main>
-<script>const scriptText='loadstring(game:HttpGet("https://raw.githubusercontent.com/mahiijjsijitjjj-lgtm/AUREX-Hub-6hh/refs/heads/main/Mm.lua"))()';document.getElementById('copyBtn').addEventListener('click',async()=>{const t=document.getElementById('toast');try{await navigator.clipboard.writeText(scriptText);t.textContent='คัดลอก Script แล้ว'}catch(e){const f=document.createElement('textarea');f.value=scriptText;document.body.appendChild(f);f.select();const ok=document.execCommand('copy');f.remove();t.textContent=ok?'คัดลอก Script แล้ว':'คัดลอกไม่สำเร็จ กรุณาเปิดเว็บผ่าน HTTPS'}});</script>
+
+<div class="container">
+  <!-- Header -->
+  <div class="topbar">
+    <div class="dots">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('generator')">1. ย่อ &amp; ซ่อนสคริปต์</button>
+      <button class="tab-btn" onclick="switchTab('layer2')">2. หน้าเว็บชั้นที่ 2 (ล่องหน)</button>
+      <button class="tab-btn" onclick="switchTab('loader')">3. โค้ดตัวรัน (Loader)</button>
+    </div>
+  </div>
+
+  <!-- Tab 1: Generator -->
+  <div id="generator" class="view active">
+    <h2>Script Minifier &amp; Ninja Cloaker</h2>
+    <p class="desc">วางสคริปต์ต้นฉบับของคุณ ระบบจะย่อโค้ด (Minify) และแปลงเป็นตัวอักษรล่องหน (Zero-Width Unicode) ทันที</p>
+
+    <textarea id="inputScript" placeholder='-- วางโค้ด Lua หรือ JS ของคุณที่นี่ เช่น:
+print("Hello AUREX")
+local msg = "Script Loaded!"
+warn(msg)'></textarea>
+
+    <div class="actions">
+      <button class="btn primary" onclick="processScript()">ย่อ &amp; แปลงเป็นล่องหนทันที</button>
+      <button class="btn" onclick="copyMinified()">คัดลอกโค้ดที่ย่อแล้ว</button>
+      <button class="btn" onclick="copyNinja()">คัดลอกตัวอักษรล่องหน</button>
+      <button class="btn" onclick="copyFullLuaLoader()">คัดลอกสคริปต์รันติด (Lua)</button>
+    </div>
+
+    <div class="stats">
+      <span id="statOriginal">ขนาดเดิม: 0 ตัวอักษร</span>
+      <span id="statMinified">หลังย่อ: 0 ตัวอักษร</span>
+    </div>
+
+    <div class="output-box">
+      <div class="output-label">
+        <span>ผลลัพธ์หลังย่อโค้ด (Minified Preview)</span>
+      </div>
+      <textarea id="outputMinified" readonly placeholder="ผลลัพธ์หลังย่อโค้ดจะแสดงที่นี่..."></textarea>
+    </div>
+
+    <div class="output-box">
+      <div class="output-label">
+        <span>โค้ดล่องหน (Zero-Width Characters) — มองไม่เห็นด้วยตาเปล่า</span>
+        <span id="ninjaLength">0 chars</span>
+      </div>
+      <textarea id="outputNinja" readonly style="min-height: 70px; color: transparent; text-shadow: none;" placeholder="(พื้นที่นี้จะดูเหมือนว่างเปล่า แต่มีข้อมูลตัวอักษรนินจาซ่อนอยู่)"></textarea>
+    </div>
+  </div>
+
+  <!-- Tab 2: Layer 2 Stealth View -->
+  <div id="layer2" class="view">
+    <div class="stealth-stage" id="stealthStage" oncontextmenu="return false;">
+      <div class="stealth-badge">
+        <div class="pulse"></div>
+        <span>Protected Endpoint • Active</span>
+      </div>
+      <h2 style="font-size: 24px; margin-bottom: 10px;">ระบบกำลังทำงานปกติ</h2>
+      <p class="desc" style="max-width: 420px; margin-bottom: 0;">
+        หน้านี้ถูกออกแบบให้แสดงเฉพาะพื้นหลังและสถานะ โดยปิดการแสดงผลสคริปต์ ห้ามคลุมดำ ห้ามคลิกขวา และป้องกันการคัดลอกข้อมูล
+      </p>
+      <!-- ตัวอักษรนินจาจะถูกฝังไว้ตรงนี้แบบล่องหน -->
+      <div id="ninjaPayload" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Loader Instructions -->
+  <div id="loader" class="view">
+    <h2>วิธีเอาไปวางบน GitHub ให้รันติด</h2>
+    <p class="desc">คัดลอกโค้ดตัวถอดรหัส (Decoder) นี้ไปใช้เพื่อแปลงตัวอักษรนินจากลับเป็นสคริปต์จริงตอนรัน</p>
+
+    <div class="output-box">
+      <div class="output-label">
+        <span>Lua Decoder + Auto-Runner (สำหรับ Roblox)</span>
+        <button class="btn" style="padding: 5px 12px; font-size: 12px;" onclick="copyText('luaLoaderCode')">คัดลอก</button>
+      </div>
+      <textarea id="luaLoaderCode" readonly style="min-height: 220px;">-- ตัวถอดรหัสตัวอักษรนินจา (Zero-Width Decoder)
+local function decodeNinja(zws)
+    local bits = {}
+    for _, code in utf8.codes(zws) do
+        if code == 0x200B then -- Zero Width Space = 0
+            table.insert(bits, "0")
+        elseif code == 0x200C then -- Zero Width Non-Joiner = 1
+            table.insert(bits, "1")
+        end
+    end
+    local raw = table.concat(bits)
+    local out = {}
+    for i = 1, #raw, 8 do
+        local byteStr = raw:sub(i, i + 7)
+        if #byteStr == 8 then
+            table.insert(out, string.char(tonumber(byteStr, 2)))
+        end
+    end
+    return table.concat(out)
+end
+
+-- วิธีใช้: วางตัวอักษรล่องหนไว้ใน "" แล้วรันผ่าน loadstring
+local hidden = ""
+local scriptSource = decodeNinja(hidden)
+loadstring(scriptSource)()</textarea>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">คัดลอกสำเร็จ!</div>
+
+<script>
+  const ZW0 = "\u200B"; // แทนบิต 0
+  const ZW1 = "\u200C"; // แทนบิต 1
+
+  let currentMinified = "";
+  let currentNinja = "";
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    event.target.classList.add("active");
+  }
+
+  // ย่อสคริปต์ (ลบคอมเมนต์และช่องว่างส่วนเกิน)
+  function minifyScript(code) {
+    return code
+      .replace(/--\[\[[\s\S]*?\]\]/g, "") // ลบ multiline comment Lua
+      .replace(/--.*$/gm, "")              // ลบ single line comment Lua
+      .replace(/\/\*[\s\S]*?\*\//g, "")    // ลบ multiline comment JS
+      .replace(/\/\/.*$/gm, "")            // ลบ single line comment JS
+      .replace(/\s+/g, " ")                // ยุบช่องว่าง/ขึ้นบรรทัดใหม่
+      .trim();
+  }
+
+  // แปลงข้อความเป็นตัวอักษรล่องหน (UTF-8 -> Binary -> Zero-Width)
+  function encodeToNinja(str) {
+    const encoder = new TextEncoder();
+    const bytes = encoder.encode(str);
+    let result = "";
+    for (let byte of bytes) {
+      const bin = byte.toString(2).padStart(8, "0");
+      for (let bit of bin) {
+        result += bit === "0" ? ZW0 : ZW1;
+      }
+    }
+    return result;
+  }
+
+  function processScript() {
+    const raw = document.getElementById("inputScript").value;
+    if (!raw.trim()) {
+      showToast("กรุณาวางสคริปต์ก่อนครับ");
+      return;
+    }
+
+    currentMinified = minifyScript(raw);
+    currentNinja = encodeToNinja(currentMinified);
+
+    document.getElementById("outputMinified").value = currentMinified;
+    document.getElementById("outputNinja").value = currentNinja;
+    document.getElementById("ninjaPayload").textContent = currentNinja;
+
+    document.getElementById("statOriginal").textContent = `ขนาดเดิม: ${raw.length} ตัวอักษร`;
+    document.getElementById("statMinified").textContent = `หลังย่อ: ${currentMinified.length} ตัวอักษร`;
+    document.getElementById("ninjaLength").textContent = `${currentNinja.length} hidden chars`;
+
+    // อัปเดตโค้ด Lua Loader อัตโนมัติ
+    const loaderTemplate = `-- Script Cloaker (Zero-Width Loader)
+local function _d(s)
+    local b, o = {}, {}
+    for _, c in utf8.codes(s) do
+        if c == 0x200B then b[#b+1] = "0"
+        elseif c == 0x200C then b[#b+1] = "1" end
+    end
+    local r = table.concat(b)
+    for i = 1, #r, 8 do
+        local x = r:sub(i, i+7)
+        if #x == 8 then o[#o+1] = string.char(tonumber(x, 2)) end
+    end
+    return table.concat(o)
+end
+loadstring(_d("${currentNinja}"))()`;
+    document.getElementById("luaLoaderCode").value = loaderTemplate;
+
+    showToast("ย่อโค้ดและแปลงเป็นล่องหนเรียบร้อย!");
+  }
+
+  function copyMinified() {
+    if (!currentMinified) return showToast("ยังไม่มีข้อมูลให้คัดลอก");
+    navigator.clipboard.writeText(currentMinified);
+    showToast("คัดลอกโค้ดที่ย่อแล้ว!");
+  }
+
+  function copyNinja() {
+    if (!currentNinja) return showToast("ยังไม่มีข้อมูลให้คัดลอก");
+    navigator.clipboard.writeText(currentNinja);
+    showToast("คัดลอกตัวอักษรล่องหนแล้ว!");
+  }
+
+  function copyFullLuaLoader() {
+    if (!currentNinja) return showToast("กรุณากดแปลงสคริปต์ก่อนครับ");
+    navigator.clipboard.writeText(document.getElementById("luaLoaderCode").value);
+    showToast("คัดลอก Lua Loader แบบรันติดแล้ว!");
+  }
+
+  function copyText(id) {
+    navigator.clipboard.writeText(document.getElementById(id).value);
+    showToast("คัดลอกสำเร็จ!");
+  }
+
+  // ป้องกันคีย์ลัดคัดลอก / เปิด Inspect ในหน้าเว็บชั้นที่ 2
+  document.addEventListener("keydown", function(e) {
+    const isLayer2 = document.getElementById("layer2").classList.contains("active");
+    if (!isLayer2) return;
+    if (
+      e.key === "F12" ||
+      (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+      (e.ctrlKey && ["U", "C", "S", "A"].includes(e.key.toUpperCase()))
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+
 </body>
 </html>
